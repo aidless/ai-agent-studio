@@ -19,6 +19,7 @@ concurrency:
 jobs:
 
   verify:
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
@@ -44,6 +45,7 @@ jobs:
         run: python -m pytest -q
 
   mutation-control:
+    timeout-minutes: 30
     name: The test suite gate can fail
     runs-on: ubuntu-latest
     # No `needs`: the reverse control has to run whether or not the suite is green,
@@ -115,6 +117,7 @@ jobs:
           echo "OK: pytest refused to collect the corrupted test file"
 
   secret-scan:
+    timeout-minutes: 30
     # Full history: a key leaked in an old commit is still a live key. The CLI is
     # used rather than gitleaks-action, which needs GITHUB_TOKEN to scan pull
     # requests and so turns every Dependabot PR red for an unrelated reason --
